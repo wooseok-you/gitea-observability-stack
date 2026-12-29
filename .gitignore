@@ -1,4 +1,5 @@
 docker-compose.yml.bak
-gitea/
+gitea/*
+!gitea/.gitkeep
 .gitea_metrics_token
 
