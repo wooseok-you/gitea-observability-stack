@@ -43,6 +43,22 @@ services:
     ports:
       - "33000:3000"
 
+  linux-exporter:
+    image: prom/node-exporter:v1.13.1
+    container_name: linux-exporter
+    restart: unless-stopped
+    networks:
+      - monitoring_network
+    volumes:
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+      - /:/rootfs:ro,rslave
+    user: '65534'
+    command:
+      - '--path.rootfs=/rootfs'
+      - '--path.procfs=/host/proc'
+      - '--path.sysfs=/host/sys'
+
 volumes:
   prometheus_data:
   grafana_data:
