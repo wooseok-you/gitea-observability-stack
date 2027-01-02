@@ -58,10 +58,22 @@ services:
       - '--path.rootfs=/rootfs'
       - '--path.procfs=/host/proc'
       - '--path.sysfs=/host/sys'
+  
+  alertmanager:
+    image: prom/alertmanager:v0.35.1
+    container_name: alertmanager
+    restart: unless-stopped
+    networks:
+      - monitoring_network
+    volumes:
+      - ./alertmanager:/etc/alertmanager:ro
+      - alertmanager_data:/alertmanager
+    user: '65534'
 
 volumes:
   prometheus_data:
   grafana_data:
+  alertmanager_data:
 
 networks:
   gitea_network:

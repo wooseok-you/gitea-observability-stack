@@ -1,0 +1,39 @@
+groups:
+  - name: gitea-and-host-alerts
+    rules:
+      - alert: GiteaDown
+        expr: up{job="gitea"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Gitea 服务宕机 ({{ $labels.instance }})"
+          description: "Gitea 实例 {{ $labels.instance }} 已连续 30 秒无法抓取指标。"
+
+      - alert: HostHighCpuUsage
+        expr: 1 - avg by(instance) (rate(node_cpu_seconds_total{mode='idle'}[5m])) > 0.85
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "主机{{ $labels.instance }} CPU 5min 占用超过85%"
+          description: "主机{{ $labels.instance }} CPU 5min 占用超过85%"
+
+      - alert: HostHighMemoryUsage
+        expr: (1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes) > 0.85
+        labels:
+          severity: warning
+        for: 2m
+        annotations:
+          summary: "主机 {{ $labels.instance }} 内存 2min 占用超过85%"
+          description: "主机 {{ $labels.instance }} 内存 2min 占用超过85%"
+
+      - alert: HostHighDiskUsage
+        expr: node_filesystem_avail_bytes{mountpoint='/'} / node_filesystem_size_bytes{mountpoint='/'} <= 0.2
+        labels:
+          severity: warning
+        for: 2m
+        annotations:
+          summary: "主机 {{ $labels.instance }} 磁盘 2min 占用超过 80%"
+          description: "主机 {{ $labels.instance }} 磁盘 2min 占用超过 80%"
+

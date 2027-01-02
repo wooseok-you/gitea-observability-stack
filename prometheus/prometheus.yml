@@ -17,3 +17,12 @@ scrape_configs:
   - job_name: 'linux-exporter'
     static_configs:
       - targets: ['linux-exporter:9100']
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+            - 'alertmanager:9093'
+
+rule_files:
+  - '/etc/prometheus/rules/*.yml'
